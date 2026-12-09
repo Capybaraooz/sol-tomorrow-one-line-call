@@ -6,6 +6,10 @@
 
 A one-line entry: an exact SOL/USD call for tomorrow and the single catalyst behind it. The program writes it to `/output/entry.txt`.
 
+The angle is positioning, not momentum. Today's session pushed SOL to a $63.27 intraday high, and anyone who sold that high expecting a fade is now sitting on a losing short into tomorrow. If price simply holds above where they sold, covering stops being a choice: stops trigger, margin desks call, and those buy orders have to cross a thin band of offers between $63 and $65. That forced bid, not fresh spot demand, is what carries the close to $64.80.
+
+`main.py` keeps the target, the faded high and the offer band as named constants, assembles the sentence from them, and validates the result against the gate before writing: non-blank, one line, at most 160 characters, and carrying both a dollar price and the word tomorrow.
+
 ![Entry preview](screenshot.png)
 
 ## Run it
